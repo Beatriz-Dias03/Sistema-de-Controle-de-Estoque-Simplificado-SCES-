@@ -1,10 +1,54 @@
-# [ID do Produto (numérico), Nome do Produto (texto), Quantidade em Estoque (numérico), Localização
-
+ # [ID do Produto (numérico), Nome do Produto (texto), Quantidade em Estoque (numérico), Localização
 produtos = [
-    [58-64, "Prego", 350, "B-12"],
-    [58-64, "Prego", 350, "B-12"],
-    [58-64, "Prego", 350, "B-12"],
-    [58-64, "Prego", 350, "B-12"],
-    [58-64, "Prego", 350, "B-12"]
-
+    [5864, "Prego", 350, "Pratileira B-02-12"],
+    [7856, "Parafuso", 400, "Pratileira C-06-24"],
+    [9680, "coisa1", 180, "Pratileira H-05-36"],
+    [2851, "coisa2", 536, "Pratileira V-07-48"],
+    [4683, "coisa3", 620, "Pratileira L-01-60"]
 ]
+
+def status():
+    print("\n------------- STATUS DO ESTOQUE -------------")
+    for prod in produtos:
+        print(f"ID: {prod[0]} | Nome: {prod[1]} | Qtd: {prod[2]} | Local: {prod[3]}")
+    print("---------------------------------------------\n")
+
+def registrar_novo_produto():
+    print("\n--- Registrar Novo Produto ---")
+    id_prod = int(input("Insira o ID do produto (numérico): "))
+    nome = input("Insira o nome do produto: ")
+    qtd = int(input("Insira a quantidade em estoque: "))
+    local = input("Insira a localização no estoque: ")
+    
+    produtos.append([id_prod, nome, qtd, local])
+    print("Novo produto inserido com sucesso!\n")
+
+def produto_ID():
+    print("\n--- Buscar Produto por ID ---")
+    id_procurado = int(input("Digite o ID do produto: "))
+    
+    for prod in produtos:
+        if prod[0] == id_procurado:
+            print(f"Produto encontrado: {prod[1]} | Estoque: {prod[2]} | Local: {prod[3]}\n")
+            return
+            
+    print("Produto não encontrado no estoque.\n")
+
+print("---------------------------------------------\n")
+print("Bem vindo ao menu de controle de estoque! Por favor, selecione uma das opões a seguir para começarmos: \n")
+while True:
+    print("1- Adicionar produto | 2- Listar produtos | 3- Buscar por ID | 4- Atualizar Estoque | 5- Sair")
+    opção = input("Escolha uma opção: ")
+    print("\n---------------------------------------------\n")
+    
+    if opção == "1":
+        registrar_novo_produto()
+    elif opção == "2":
+        status()
+    elif opção == "3":
+        produto_ID()
+    elif opção == "5":
+        print("Interação encerrada.")
+        break
+    else:
+        print("Opção inválida! Tente novamente.\n")
